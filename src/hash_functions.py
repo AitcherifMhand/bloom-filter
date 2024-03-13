@@ -48,7 +48,7 @@ class HashFunctions:
         pass
         sum=0
         for i in range(0,len(s)):
-          sum=sum+self.random_tab[ord(s[i])][n_hash]
+          sum=sum+self.random_tab[n_hash][ord(s[i])]
         return sum
     
     def __getitem__(self, tup):
