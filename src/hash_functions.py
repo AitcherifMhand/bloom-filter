@@ -46,6 +46,10 @@ class HashFunctions:
                  0 ≤ `n_hash` < `self.nb_functions()`
         '''
         pass
+        sum=0
+        for i in range(0,len(s)):
+          sum=sum+self.random_tab[ord(s[i])][n_hash]
+        return sum
     
     def __getitem__(self, tup):
         return self.hash(tup[1], tup[0])

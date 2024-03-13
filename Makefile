@@ -1,6 +1,6 @@
 PROJECT=tp-bloom
-AUTHOR=FIL-ASD
-SOURCES=experience.py marker.py sorting.py
+AUTHOR=AIT-CHERIF M-HAND
+SOURCES=bloomfilter.py test.py hash_functions.py
 FULL_SOURCES=$(addprefix src/, $(SOURCES))
 
 define execute-command
