@@ -21,6 +21,8 @@ class BloomFilter:
           hashes (HashFunctions): the hash functions
         """
         pass
+        self.filters=[False for i in range(2**n)]
+        self.hash_func=hashes        
 
     def add (self, e):
         """
@@ -30,6 +32,9 @@ class BloomFilter:
           e (any): The element to be added
         """
         pass
+        for i in range(self.hash_func.nb_functions()) :
+            pos = self.hash_func.hash(i,e)
+            self.filters[pos]=True
 
     def contains (self, e):
         """
@@ -42,6 +47,12 @@ class BloomFilter:
           (bool): whether the element has (probably) been added to the Bloom filter
         """
         pass
+        res=0
+        for i in range(self.hash_func.nb_functions()) :
+            pos = self.hash_func.hash(i,e)
+            if self.filters[pos]==True:
+                res=res+1
+        return res == self.hash_func.nb_functions()
     
     def __contains__(self, e):
         return self.contains(e)
