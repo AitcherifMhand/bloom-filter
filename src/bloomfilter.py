@@ -33,7 +33,7 @@ class BloomFilter:
         """
         pass
         for i in range(self.hash_func.nb_functions()) :
-            pos = self.hash_func.hash(i,e)
+            pos = self.hash_func.hash(i,e)%len(self.filters)
             self.filters[pos]=True
 
     def contains (self, e):
@@ -49,7 +49,7 @@ class BloomFilter:
         pass
         res=0
         for i in range(self.hash_func.nb_functions()) :
-            pos = self.hash_func.hash(i,e)
+            pos = self.hash_func.hash(i,e)%len(self.filters)
             if self.filters[pos]==True:
                 res=res+1
         return res == self.hash_func.nb_functions()
